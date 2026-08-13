@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex | Frontend Web Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #08080c;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Floating Navigation */
+    nav {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(20, 20, 30, 0.7);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 24px;
+      border-radius: 50px;
+      z-index: 1000;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #a0a0b0;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.8);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px 40px;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #a0a0b0;
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      max-width: 650px;
+      margin-bottom: 35px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* Glow Circle DP */
+    .avatar-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      margin-bottom: 35px;
+    }
+
+    .avatar-container::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #a855f7, #ec4899, #3b82f6);
+      filter: blur(12px);
+      opacity: 0.8;
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .avatar-img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #08080c;
+      z-index: 2;
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+      transition: 0.3s;
+    }
+
+    .contact-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 0 35px rgba(236, 72, 153, 0.6);
+    }
+
+    /* Section Global Layout */
+    section {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* About Section */
+    .about-card {
+      background: rgba(20, 20, 32, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 35px;
+      border-radius: 24px;
+      line-height: 1.8;
+      color: #d1d5db;
+      font-size: 1.05rem;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: rgba(20, 20, 32, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: #a855f7;
+      transform: translateY(-5px);
+    }
+
+    .service-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #a855f7;
+      margin-bottom: 10px;
+    }
+
+    .service-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      color: #9ca3af;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Projects Section */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: rgba(20, 20, 32, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: #ec4899;
+      transform: translateY(-5px);
+    }
+
+    .project-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: #a855f7;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 15px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    .contact-container {
+      background: rgba(20, 20, 32, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 35px;
+      border-radius: 24px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .input-box {
+      width: 100%;
+      background: rgba(10, 10, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 18px;
+      border-radius: 12px;
+      color: white;
+      margin-bottom: 15px;
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: #a855f7;
+    }
+
+    textarea.input-box {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .social-links {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .social-links a {
+      color: #a0a0b0;
+      font-size: 1.8rem;
+      margin: 0 10px;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      color: #a855f7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>HI, I'M ALEX</h1>
+    <p>A FRONTEND WEB DEVELOPER PASSIONATE ABOUT CRAFTING BOLD, RESPONSIVE, AND MEMORABLE WEBSITES ✨</p>
+    
+    <div class="avatar-container">
+      <img src="https://i.pinimg.com/originals/a7/0d/e2/a70de2492883c56985b2a1f337c14694.gif" alt="Alex DP" class="avatar-img" />
+    </div>
+
+    <a href="#contact" class="contact-btn">CONTACT ME &rarr;</a>
+  </div>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-card">
+      Hey there! I'm Alex, a creative Frontend Web Developer dedicated to turning concepts into interactive, high-performance web experiences. Specializing in HTML, CSS, and modern JavaScript, I build clean, ultra-responsive layouts tailored to perfection. I love collaborating on ambitious web projects that leave a lasting impression!
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2 class="section-title">Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-title">FRONTEND DEVELOPMENT</div>
+        <div class="service-desc">Building fast, pixel-perfect web interfaces using HTML, CSS, and dynamic JavaScript.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-title">RESPONSIVE WEB DESIGN</div>
+        <div class="service-desc">Ensuring your website looks stunning across all devices: Mobile, Tablets, and PCs.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-title">CUSTOM WEB APPLICATIONS</div>
+        <div class="service-desc">Tailor-made features, custom particle animations, interactive UI elements, and sleek cyber themes.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-title">UI/UX IMPLEMENTATION</div>
+        <div class="service-desc">Translating modern design concepts into fully functional, accessible, and high-converting code.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>Gym Web Application</h3>
+        <p style="color: #9ca3af; font-size: 0.9rem;">Modern high-energy layout designed for fitness clubs and training centers.</p>
+        <a href="https://resonant-faloodeh-d1d768.netlify.app" target="_blank" class="project-link">View Live Project &rarr;</a>
+      </div>
+      <div class="project-card">
+        <h3>Shoe E-Commerce Web</h3>
+        <p style="color: #9ca3af; font-size: 0.9rem;">Interactive digital store for modern footwear showcase.</p>
+        <a href="https://cool-torte-7b9051.netlify.app" target="_blank" class="project-link">View Live Project &rarr;</a>
+      </div>
+      <div class="project-card">
+        <h3>Web Craft Interactive</h3>
+        <p style="color: #9ca3af; font-size: 0.9rem;">Custom agency portfolio showcasing creative web capabilities.</p>
+        <a href="https://teal-kitsune-abe366.netlify.app" target="_blank" class="project-link">View Live Project &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section with Firebase Integration -->
+  <section id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-container">
+      <form id="contactForm">
+        <input type="text" id="senderName" class="input-box" placeholder="Your Name" required />
+        <input type="email" id="senderEmail" class="input-box" placeholder="Your Email" required />
+        <textarea id="senderMsg" class="input-box" placeholder="Your Message..." required></textarea>
+        <button type="submit" id="msgSubmitBtn" class="submit-btn">Send Message</button>
+      </form>
+
+      <div class="social-links">
+        <a href="https://github.com/maaanoor281-dev" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Firebase Integration Script with Exact Keys -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Aapki exact Firebase Keys (API Key & App ID Updated)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBzpo8ps37v402mLfI4YZZrR9pvDhDtBAw",
+      authDomain: "alex-portfolio-c4982.firebaseapp.com",
+      projectId: "alex-portfolio-c4982",
+      storageBucket: "alex-portfolio-c4982.firebasestorage.app",
+      messagingSenderId: "269068297161",
+      appId: "1:269068297161:web:c6780d9253e16f9de9fe18",
+      measurementId: "G-5DT9XCEKYC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const contactForm = document.getElementById('contactForm');
+    const msgSubmitBtn = document.getElementById('msgSubmitBtn');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('senderName').value;
+      const email = document.getElementById('senderEmail').value;
+      const message = document.getElementById('senderMsg').value;
+
+      try {
+        msgSubmitBtn.innerText = "Sending...";
+        msgSubmitBtn.disabled = true;
+
+        // Message Firebase Database mein save ho jayega
+        await addDoc(collection(db, "messages"), {
+          name: name,
+          email: email,
+          message: message,
+          timestamp: serverTimestamp()
+        });
+
+        alert("Thank you! Your message has been sent successfully.");
+        contactForm.reset();
+      } catch (error) {
+        alert("Failed to send message: " + error.message);
+      } finally {
+        msgSubmitBtn.innerText = "Send Message";
+        msgSubmitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
